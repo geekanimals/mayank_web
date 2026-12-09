@@ -6,6 +6,7 @@ const COLUMNS = [
     links: [
       { label: "Home", href: "/" },
       { label: "Field Notes", href: "/blog" },
+      { label: "Debates", href: "/debates" },
       { label: "Ventures", href: "/ventures" },
       { label: "Community", href: "/groups" },
       { label: "Contact", href: "/contact" },
@@ -34,18 +35,19 @@ const COLUMNS = [
 ];
 
 const css = `
-.footer{background:var(--ink);color:var(--cream);padding:96px 0 40px}
+/* Same colours as the header */
+.footer{background:#321010;color:#FFFFFF;padding:96px 0 40px}
 .footer__top{display:flex;justify-content:space-between;gap:48px}
 .footer__brand h2{font-family:var(--serif);font-size:32px;font-weight:700;margin-bottom:14px}
-.footer__brand p{font-size:15px;line-height:1.75;color:var(--sand);opacity:.7;max-width:420px}
+.footer__brand p{font-size:15px;line-height:1.75;color:#FFFFFF;opacity:.75;max-width:420px}
 .footer__cols{display:flex;gap:80px}
-.footer__col h3{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.footer__col h3{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#FFCA4D;margin-bottom:18px}
 .footer__col ul{list-style:none;display:flex;flex-direction:column;gap:14px}
-.footer__col a{font-size:15px;color:var(--cream);opacity:.85;transition:opacity .2s ease,color .2s ease}
-.footer__col a:hover{opacity:1;color:var(--gold)}
-.footer__line{height:1px;background:var(--dline);margin:64px 0 28px}
-.footer__bottom{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--sand);opacity:.6}
-.footer__bottom a:hover{color:var(--gold)}
+.footer__col a{font-size:15px;color:#FFFFFF;opacity:.9;transition:opacity .2s ease,color .2s ease}
+.footer__col a:hover{opacity:1;color:#FFCA4D}
+.footer__line{height:1px;background:rgba(255,255,255,.14);margin:64px 0 28px}
+.footer__bottom{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:#FFFFFF;opacity:.65}
+.footer__bottom a:hover{color:#FFCA4D}
 
 @media (max-width: 900px){
   .footer{padding:56px 0 40px}
@@ -98,7 +100,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>
-            © {new Date().getFullYear()} mayankagarwal.org · <a href="#">Privacy Policy</a> · <a href="#">Terms &amp; Conditions</a>
+            © {new Date().getFullYear()} mayankagarwal.org · <Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms &amp; Conditions</Link>
           </p>
           <p>Small, real systems beat loud, fake noise.</p>
         </div>

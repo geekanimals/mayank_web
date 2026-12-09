@@ -1,0 +1,25 @@
+{
+  "name": "mayankagarwal-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API for mayankagarwal.org (Express + MongoDB). The admin panel is in the frontend (/admin).",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.10.0"
+  }
+}

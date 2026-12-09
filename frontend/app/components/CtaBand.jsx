@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const css = `
-.cta-band{padding:80px 0;background:var(--cream)}
+.cta-band{padding:80px 0;background:var(--paper)}
 .cta-band__card{position:relative;overflow:hidden;background:var(--gold);border-radius:36px;padding:80px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
 .cta-band__card::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.18);top:40px;right:60px}
 .cta-band__card::after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(31,19,17,.07);bottom:30px;left:60px}

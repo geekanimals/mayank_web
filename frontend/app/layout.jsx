@@ -1,6 +1,4 @@
 import { Inter } from "next/font/google";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
 
 /* Playfair Display (headings) is loaded from Google Fonts in <head> below */
 
@@ -22,8 +20,8 @@ export const metadata = {
 /* ---------- Global design system (shared by every page) ---------- */
 const globalCss = `
 :root{
-  --ink:#1F1311; --maroon:#3A1A16; --maroon-2:#5A2A22; --cream:#F6EFE4; --sand:#EADFCC; --sand-2:#E3D3BA; --sand-3:#D9C6A8;
-  --gold:#E8B44A; --muted:#7A6A60; --line:#D9CBB5; --white:#FFFFFF; --dline:#4A302A; --dmuted:#6A4A40;
+  --ink:#1F1311; --maroon:#3A1A16; --maroon-2:#5A2A22; --cream:#F6EFE4; --paper:var(--cream) url("/paper-texture.jpg") center/cover fixed; --sand:#EADFCC; --sand-2:#E3D3BA; --sand-3:#D9C6A8;
+  --gold:#E8B44A; --gold-ink:#94690F; --gold-deep:#8A5A00; --muted:#7A6A60; --line:#D9CBB5; --white:#FFFFFF; --dline:#4A302A; --dmuted:#6A4A40;
   --serif: var(--font-serif, "Playfair Display"), Georgia, serif;
   --sans: var(--font-sans, "Inter"), system-ui, -apple-system, sans-serif;
   --container: 1400px;
@@ -31,15 +29,17 @@ const globalCss = `
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.5}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
 
 .container{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
 .section{padding:120px 0}
-.section--white{background:var(--white)}
-.section--cream{background:var(--cream)}
+.section--white{background:var(--paper)}
+.section--cream{background:var(--paper)}
+/* Website text uses the same deep maroon-brown as the live site (admin keeps its own colours) */
+.site-root{--text:#321010;--muted:#321010;--line:rgba(50,16,16,.24);color:var(--text)}
 .section--dark{background:var(--ink);color:var(--cream)}
 
 .eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
@@ -50,7 +50,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,84px);line-height:1.06;letter-spacing:-.5px}
 .h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4vw,54px);line-height:1.15}
 .h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2vw,28px);line-height:1.25}
-.italic-gold{font-style:italic;color:var(--gold)}
+.italic-gold{font-style:italic;color:var(--gold-ink)}
 .lead{font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:var(--muted)}
 .section--dark .lead{color:var(--sand);opacity:.8}
 
@@ -105,9 +105,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <style dangerouslySetInnerHTML={{ __html: globalCss }} />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );
