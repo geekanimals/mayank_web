@@ -1,21 +1,26 @@
 import Link from "next/link";
 
 const css = `
-.cta-band{padding:80px 0;background:var(--paper)}
-.cta-band__card{position:relative;overflow:hidden;background:var(--gold);border-radius:36px;padding:80px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
-.cta-band__card::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.18);top:40px;right:60px}
-.cta-band__card::after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(31,19,17,.07);bottom:30px;left:60px}
-.cta-band__mark{font-family:var(--serif);font-size:90px;line-height:.6;font-weight:700;height:40px}
-.cta-band__eyebrow{font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--maroon);text-transform:uppercase}
-.cta-band__title{position:relative;font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,56px);line-height:1.12;max-width:900px}
-.cta-band__title em{display:block;font-style:italic}
-.cta-band__sub{position:relative;max-width:620px;color:var(--maroon);font-size:17px;line-height:1.6}
+/* Big statement card (Geek "finale" style): black card, lime highlight */
+.cta-band{padding:80px 0 96px;background:#FFFFFF}
+.cta-band__card{position:relative;overflow:hidden;background:#0A0A0A;color:#FFFFFF;border-radius:32px;padding:80px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.cta-band__card::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:1.5px solid rgba(223,246,156,.35);top:-60px;right:-40px}
+.cta-band__card::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--lime);opacity:.12;bottom:-30px;left:60px}
+.cta-band__mark{font-family:var(--serif);font-size:90px;line-height:.6;font-weight:700;height:40px;color:var(--lime)}
+.cta-band__eyebrow{font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--lime);text-transform:uppercase}
+.cta-band__title{position:relative;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,60px);line-height:1;letter-spacing:-.045em;text-transform:uppercase;max-width:960px}
+.cta-band__title em{display:block;font-style:normal;color:var(--lime)}
+.cta-band__sub{position:relative;max-width:620px;color:#C9C9C9;font-size:17px;line-height:1.6}
 .cta-band__btns{position:relative;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.cta-band .btn--dark{background:var(--lime);color:#0A0A0A}
+.cta-band .btn--dark:hover{background:var(--lime-2)}
+.cta-band .btn--outline{border-color:#4A4A4A;color:#FFFFFF}
+.cta-band .btn--outline:hover{border-color:var(--lime);background:transparent;color:var(--lime)}
 
 @media (max-width: 900px){
-  .cta-band{padding:40px 0}
-  .cta-band__card{padding:44px 24px;border-radius:28px;gap:18px}
-  .cta-band__card::before{width:110px;height:110px;top:20px;right:-20px}
+  .cta-band{padding:40px 0 56px}
+  .cta-band__card{padding:44px 24px;border-radius:26px;gap:18px}
+  .cta-band__card::before{width:140px;height:140px}
   .cta-band__card::after{display:none}
   .cta-band__btns{flex-direction:column;width:100%}
   .cta-band__btns .btn{width:100%}

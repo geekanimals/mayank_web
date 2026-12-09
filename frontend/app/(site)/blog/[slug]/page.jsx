@@ -24,7 +24,7 @@ const css = `
 .post-head__inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
 .post-crumb{font-size:13px;font-weight:600;color:var(--muted)}
 .post-crumb a:hover{color:var(--ink)}
-.post-title{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,56px);line-height:1.15}
+.post-title{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:clamp(32px,4.4vw,56px);line-height:1.15}
 .post-excerpt{font-size:20px;line-height:1.6;color:var(--muted)}
 .post-byline{display:flex;align-items:center;gap:14px}
 .post-avatar{width:44px;height:44px;border-radius:50%;background:var(--maroon) center/cover no-repeat;flex-shrink:0}
@@ -34,15 +34,18 @@ const css = `
 .post-cover-wrap{background:var(--paper);padding-bottom:72px}
 .post-cover{position:relative;overflow:hidden;height:520px;border-radius:24px;padding:18px}
 .post-cover::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.3);right:12%;bottom:-40px}
-.post-cover::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(58,26,22,.1);left:6%;bottom:60px}
+.post-cover::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(10,10,10,.1);left:6%;bottom:60px}
 .post-cover.has-img,.related-card__img.has-img{background-size:cover;background-position:center}
 .post-cover.has-img::before,.post-cover.has-img::after{display:none}
+.post-cover-img{position:relative;margin:0 auto;max-width:1100px}
+.post-cover-img img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line)}
+.post-cover-img .pill{position:absolute;left:18px;top:18px}
 
 .post-body{background:var(--paper);padding:24px 0 96px}
 .post-body__inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
 .post-body p{font-size:19px;line-height:1.75;color:var(--text)}
-.post-body h2{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.25;margin-top:8px}
-.post-body blockquote{border-left:4px solid var(--gold);padding:6px 0 6px 28px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:30px;line-height:1.35}
+.post-body h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:32px;line-height:1.25;margin-top:8px}
+.post-body blockquote{border-left:4px solid var(--gold);padding:6px 0 6px 28px;font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:30px;line-height:1.35}
 .post-figure{display:flex;flex-direction:column;gap:10px}
 .post-figure img{width:100%;height:auto;border-radius:20px;display:block}
 .post-figure figcaption{font-size:14px;color:var(--muted);text-align:center}
@@ -52,13 +55,13 @@ const css = `
 .post-author{display:flex;align-items:center;gap:20px;padding:28px;border-radius:24px;background:var(--white);border:1px solid var(--line)}
 .post-author .post-avatar{width:72px;height:72px}
 .post-author div{flex:1}
-.post-author h3{font-family:var(--serif);font-weight:600;font-size:18px;margin-bottom:4px}
+.post-author h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:18px;margin-bottom:4px}
 .post-author p{font-size:13px;line-height:1.55;color:var(--muted);opacity:1}
 
 .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .related-card{display:flex;flex-direction:column;gap:14px}
 .related-card__img{height:300px;border-radius:24px;padding:18px}
-.related-card h3{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.3}
+.related-card h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:26px;line-height:1.3}
 
 @media (max-width: 900px){
   .post-head{padding:36px 0 28px}
@@ -117,9 +120,17 @@ export default async function PostPage({ params }) {
 
       <div className="post-cover-wrap">
         <div className="container">
-          <div className={`post-cover${post.coverImage ? " has-img" : ""}`} style={bg(post)}>
-            <span className="pill">{post.tag}</span>
-          </div>
+          {post.coverImage ? (
+            <figure className="post-cover-img">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={post.coverImage} alt={post.title} />
+              <span className="pill">{post.tag}</span>
+            </figure>
+          ) : (
+            <div className="post-cover" style={bg(post)}>
+              <span className="pill">{post.tag}</span>
+            </div>
+          )}
         </div>
       </div>
 

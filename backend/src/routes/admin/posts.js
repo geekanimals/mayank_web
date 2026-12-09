@@ -70,7 +70,10 @@ router.post(
     const data = readPost(req.body);
     if (!data.title) return res.status(400).json({ error: "Title is required" });
     data.slug = await uniqueSlug(data.slug);
-    if (data.status === "published") data.publishedAt = new Date();
+    /* An optional original publish date (used when importing old field notes); otherwise now */
+    const given = req.body?.publishedAt ? new Date(req.body.publishedAt) : null;
+    const validGiven = given && !Number.isNaN(given.getTime()) && given <= new Date() ? given : null;
+    if (data.status === "published") data.publishedAt = validGiven || new Date();
     const post = await Post.create(data);
     res.status(201).json({ post });
   })

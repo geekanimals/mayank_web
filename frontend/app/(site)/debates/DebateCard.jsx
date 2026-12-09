@@ -3,24 +3,24 @@ import { fmtDebateDate, PHASE_LABEL, PLATFORM_LABEL } from "@/app/lib/debates";
 
 const css = `
 .dcard{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
-.dcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(50,16,16,.1)}
-.dcard__top{position:relative;height:150px;background:#321010 center/cover no-repeat;display:flex;align-items:flex-start;justify-content:space-between;padding:16px}
-.dcard__top::after{content:"VS";position:absolute;right:18px;bottom:6px;font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(255,202,77,.18);line-height:1}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,10,10,.1)}
+.dcard__top{position:relative;height:150px;background:#0A0A0A center/cover no-repeat;display:flex;align-items:flex-start;justify-content:space-between;padding:16px}
+.dcard__top::after{content:"VS";position:absolute;right:18px;bottom:6px;font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(223,246,156,.18);line-height:1}
 .dcard__top.has-img::after{display:none}
-.dphase{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#FFFFFF;color:#321010}
+.dphase{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#FFFFFF;color:#0A0A0A}
 .dphase.live{background:#C62828;color:#fff}
 .dphase.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:dpulse 1.2s ease-in-out infinite}
-.dphase.cancelled{background:#ECE3DA;color:#6B5D57}
+.dphase.cancelled{background:#EDF0E5;color:#6B5D57}
 @keyframes dpulse{50%{opacity:.3}}
 .dcard__plat{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:600}
 .dcard__body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
 .dcard__date{font-size:13px;font-weight:600;color:var(--gold-deep)}
-.dcard h3{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.3}
+.dcard h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:22px;line-height:1.3}
 .dcard__sides{display:flex;flex-direction:column;gap:6px;margin-top:auto}
-.dcard__bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:#EFE6DC}
+.dcard__bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:#EDF0E5}
 .dcard__bar i{display:block;height:100%}
 .dcard__legend{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
-.dcard__cta{font-size:14px;font-weight:700;color:#321010;display:flex;align-items:center;gap:6px}
+.dcard__cta{font-size:14px;font-weight:700;color:#0A0A0A;display:flex;align-items:center;gap:6px}
 `;
 
 export default function DebateCard({ d }) {
@@ -40,8 +40,8 @@ export default function DebateCard({ d }) {
         <h3>{d.title}</h3>
         <div className="dcard__sides">
           <div className="dcard__bar" aria-hidden="true">
-            <i style={{ width: `${pa}%`, background: "#321010" }} />
-            <i style={{ width: `${100 - pa}%`, background: "#FFCA4D" }} />
+            <i style={{ width: `${pa}%`, background: "#0A0A0A" }} />
+            <i style={{ width: `${100 - pa}%`, background: "#DFF69C" }} />
           </div>
           <div className="dcard__legend">
             <span>

@@ -9,19 +9,13 @@ export const metadata = {
 
 const css = `
 .blog-hero{position:relative;overflow:hidden;background:var(--paper);padding:110px 0 80px}
+.blog-hero__book{position:absolute;right:3%;top:50%;transform:translateY(-50%) rotate(-4deg);width:min(560px,40vw);height:auto;filter:drop-shadow(0 24px 40px rgba(10,10,10,.22));pointer-events:none}
+@media (max-width: 1100px) and (min-width: 901px){.blog-hero__book{width:34vw;right:1%}}
 .blog-hero__inner{position:relative;display:flex;flex-direction:column;gap:24px;max-width:820px}
-.blog-hero__rings{position:absolute;right:-40px;top:-60px;width:520px;height:520px}
-.blog-hero__rings span{position:absolute;border-radius:50%;border:2px solid var(--gold);left:50%;top:50%;transform:translate(-50%,-50%)}
-.blog-hero__rings span:nth-child(1){width:520px;height:520px;opacity:.38}
-.blog-hero__rings span:nth-child(2){width:390px;height:390px;opacity:.55}
-.blog-hero__rings span:nth-child(3){width:260px;height:260px;opacity:.75}
-.blog-hero__rings span:nth-child(4){width:130px;height:130px;opacity:1}
-@media (max-width: 1100px){.blog-hero__rings{right:-200px}}
-.blog-hero__rings b{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--gold);left:50%;top:50%;transform:translate(-50%,-50%)}
 
 .cover{position:relative;overflow:hidden;border-radius:24px;padding:18px}
 .cover::before{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.3);width:40%;aspect-ratio:1;right:6%;bottom:-12%;transition:transform .4s ease}
-.cover::after{content:"";position:absolute;border-radius:50%;background:rgba(58,26,22,.1);width:18%;aspect-ratio:1;left:8%;bottom:14%}
+.cover::after{content:"";position:absolute;border-radius:50%;background:rgba(10,10,10,.1);width:18%;aspect-ratio:1;left:8%;bottom:14%}
 a:hover .cover::before{transform:scale(1.2)}
 .cover.has-img{background-size:cover;background-position:center}
 .cover.has-img::before,.cover.has-img::after{display:none}
@@ -29,15 +23,15 @@ a:hover .cover::before{transform:scale(1.2)}
 .blog-feat{background:var(--paper);padding:0 0 8px}
 /* Divider between the featured post and the list of all posts */
 .blog-divider{display:flex;align-items:center;gap:20px;margin-top:96px}
-.blog-divider::before,.blog-divider::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(201,150,43,0),#C9962B 55%,#321010)}
-.blog-divider::after{background:linear-gradient(270deg,rgba(201,150,43,0),#C9962B 55%,#321010)}
-.blog-divider span{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:#321010;color:#FFCA4D;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 24px rgba(50,16,16,.18)}
-.blog-divider span::before,.blog-divider span::after{content:"";width:7px;height:7px;background:#FFCA4D;transform:rotate(45deg)}
+.blog-divider::before,.blog-divider::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(59,86,0,0),#3B5600 55%,#0A0A0A)}
+.blog-divider::after{background:linear-gradient(270deg,rgba(59,86,0,0),#3B5600 55%,#0A0A0A)}
+.blog-divider span{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:#0A0A0A;color:#DFF69C;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 24px rgba(10,10,10,.18)}
+.blog-divider span::before,.blog-divider span::after{content:"";width:7px;height:7px;background:#DFF69C;transform:rotate(45deg)}
 #all-posts.section{padding-top:72px}
 .blog-feat__card{display:grid;grid-template-columns:640px 1fr;gap:48px;align-items:center}
 .blog-feat__card .cover{height:400px}
 .blog-feat__text{display:flex;flex-direction:column;gap:16px}
-.blog-feat__text h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.2}
+.blog-feat__text h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:40px;line-height:1.2}
 .blog-feat__text .btn{align-self:flex-start;margin-top:6px}
 
 .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
@@ -52,22 +46,22 @@ a:hover .cover::before{transform:scale(1.2)}
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .post-card{display:flex;flex-direction:column;gap:14px}
 .post-card .cover{height:240px}
-.post-card h3{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.35}
+.post-card h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:22px;line-height:1.35}
 .post-card p{font-size:14px;line-height:1.6;color:var(--muted)}
 .blog-empty{padding:40px;border-radius:24px;background:var(--cream);text-align:center;color:var(--muted)}
 
 .blog-news{background:var(--ink);color:var(--cream);padding:100px 0}
 .blog-news .eyebrow{color:var(--gold)}
 .blog-news__row{display:flex;justify-content:space-between;align-items:center;gap:40px}
-.blog-news h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.2;margin-top:12px}
+.blog-news h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:40px;line-height:1.2;margin-top:12px}
 
 @media (max-width: 1100px){
   .blog-feat__card{grid-template-columns:1fr 1fr}
 }
 @media (max-width: 900px){
   .blog-hero{padding:40px 0 48px}
-  .blog-hero__rings{display:none}
-  .blog-feat{padding-bottom:0}
+  .blog-hero__book{position:relative;right:auto;top:auto;transform:rotate(-3deg);width:min(380px,90%);margin:24px auto 0;display:block}
+    .blog-feat{padding-bottom:0}
   .blog-divider{margin-top:48px;gap:12px}
   .blog-divider span{padding:8px 14px;font-size:11px;letter-spacing:2px}
   #all-posts.section{padding-top:44px}
@@ -111,9 +105,6 @@ export default async function BlogPage({ searchParams }) {
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
       <section className="blog-hero">
-        <div className="blog-hero__rings" aria-hidden="true">
-          <span /><span /><span /><span /><b />
-        </div>
         <div className="container">
           <div className="blog-hero__inner">
             <span className="eyebrow-pill" style={{ alignSelf: "flex-start" }}>Field notes</span>
@@ -122,6 +113,9 @@ export default async function BlogPage({ searchParams }) {
               Notes on purpose-driven leadership, founder-led growth and building human systems that actually work.
             </p>
           </div>
+          {/* The field notes book from the original site */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="blog-hero__book" src="/field-notes-book.webp" alt="A worn field notes book marked F.N" />
         </div>
       </section>
 

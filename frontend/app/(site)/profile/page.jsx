@@ -9,17 +9,17 @@ import { fetchMyDebates, fmtDebateDate, PHASE_LABEL } from "@/app/lib/debates";
 const css = `
 .pf{background:var(--paper);padding:90px 0 120px;min-height:70vh}
 .pf__card{display:grid;grid-template-columns:340px 1fr;background:var(--white);border:1px solid var(--line);border-radius:32px;overflow:hidden}
-.pf__side{position:relative;overflow:hidden;background:#321010;color:#FFFFFF;padding:48px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.pf__side i{position:absolute;border-radius:50%;border:1.5px solid #FFCA4D;left:50%;top:118px;transform:translate(-50%,-50%);pointer-events:none}
+.pf__side{position:relative;overflow:hidden;background:#0A0A0A;color:#FFFFFF;padding:48px 36px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.pf__side i{position:absolute;border-radius:50%;border:1.5px solid #DFF69C;left:50%;top:118px;transform:translate(-50%,-50%);pointer-events:none}
 .pf__side i:nth-of-type(1){width:240px;height:240px;opacity:.15}
 .pf__side i:nth-of-type(2){width:180px;height:180px;opacity:.3}
-.pf__photo{position:relative;width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #FFCA4D;background:#5A2A22;display:grid;place-items:center;font-family:var(--serif);font-size:52px;font-weight:700;color:#FFCA4D;margin-top:10px}
-.pf__side h1{position:relative;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.2;margin-top:8px}
+.pf__photo{position:relative;width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #DFF69C;background:#262626;display:grid;place-items:center;font-family:var(--serif);font-size:52px;font-weight:700;color:#DFF69C;margin-top:10px}
+.pf__side h1{position:relative;font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:30px;line-height:1.2;margin-top:8px}
 .pf__side p{position:relative;font-size:14px;opacity:.75;word-break:break-all}
 .pf__badge{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:600;letter-spacing:.5px}
 .pf__badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#4CAF50}
 .pf__main{padding:48px 56px;display:flex;flex-direction:column;gap:28px}
-.pf__main h2{font-family:var(--serif);font-weight:600;font-size:32px}
+.pf__main h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:32px}
 .pf__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pf__item{padding:18px 20px;border-radius:18px;background:var(--cream);display:flex;flex-direction:column;gap:6px;min-width:0}
 .pf__item span{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7}
@@ -27,9 +27,9 @@ const css = `
 .pf__actions{display:flex;gap:12px;flex-wrap:wrap}
 .pf__note{font-size:13px;line-height:1.6;opacity:.8}
 .pw{border:1px solid var(--line);border-radius:22px;padding:26px 28px;display:flex;flex-direction:column;gap:14px}
-.pw.is-new{border:2px solid #FFCA4D;background:#FFFBF0}
+.pw.is-new{border:2px solid #DFF69C;background:#F8FCEB}
 .pw__head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.pw__head h3{font-family:var(--serif);font-weight:600;font-size:22px}
+.pw__head h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:22px}
 .pw__head p{font-size:14px;line-height:1.55;opacity:.85;margin-top:4px;max-width:520px}
 .pw__status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .pw__status.on{background:#E3F1E4;color:#1E5E22}
@@ -39,7 +39,7 @@ const css = `
 .pw__field{display:flex;flex-direction:column;gap:6px}
 .pw__field label{font-size:13px;font-weight:600}
 .pw__field input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--white);font-size:15px;outline:none}
-.pw__field input:focus{border-color:#321010;box-shadow:0 0 0 3px rgba(255,202,77,.35)}
+.pw__field input:focus{border-color:#0A0A0A;box-shadow:0 0 0 3px rgba(223,246,156,.35)}
 .pw__field.err input{border-color:#B3261E}
 .pw__field small{font-size:12px;opacity:.75}
 .pw__field.err small{color:#B3261E;opacity:1}
@@ -51,9 +51,9 @@ const css = `
 .pf__deb small{font-size:13px;opacity:.75}
 .pf__deb em{font-style:normal;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--cream);white-space:nowrap}
 .pf__deb em.live{background:#C62828;color:#fff}
-.pf__deb em.upcoming{background:#321010;color:#FFCA4D}
+.pf__deb em.upcoming{background:#0A0A0A;color:#DFF69C}
 .pf__loading{display:flex;justify-content:center;padding:120px 0}
-.pf__spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:#321010;animation:pfspin .8s linear infinite}
+.pf__spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:#0A0A0A;animation:pfspin .8s linear infinite}
 @keyframes pfspin{to{transform:rotate(360deg)}}
 
 @media (max-width: 900px){

@@ -11,17 +11,17 @@ const DESCRIPTION = "Welcome to the group! You can connect with other members, g
 
 /* Sample content for the design. Connect to your community backend / Wix Groups data. */
 const POSTS = [
-  { author: "Mayank Agarwal", date: "Pinned", color: "#3A1A16", title: "Welcome to the mayankagarwal.org Group 👋", body: "Connect with other members, get updates and share videos. Introduce yourself — what system are you building?", reactions: 12, comments: 6, views: "1.2k" },
-  { author: "Aanchal – Geek", date: "Feb 18", color: "#E8B44A", title: null, body: "Everything at one place… happy to join :-)", reactions: 3, comments: 1, views: 245 },
-  { author: "Member name", date: "Feb 24", color: "#D9C6A8", title: "Silent question: what is one small system that changed your week?", body: "Sharing mine — a 10-minute evening reset with the family. Curious to hear yours.", reactions: 5, comments: 4, views: 248 },
+  { author: "Mayank Agarwal", date: "Pinned", color: "#0A0A0A", title: "Welcome to the mayankagarwal.org Group 👋", body: "Connect with other members, get updates and share videos. Introduce yourself — what system are you building?", reactions: 12, comments: 6, views: "1.2k" },
+  { author: "Aanchal – Geek", date: "Feb 18", color: "#DFF69C", title: null, body: "Everything at one place… happy to join :-)", reactions: 3, comments: 1, views: 245 },
+  { author: "Member name", date: "Feb 24", color: "#E4E8D9", title: "Silent question: what is one small system that changed your week?", body: "Sharing mine — a 10-minute evening reset with the family. Curious to hear yours.", reactions: 5, comments: 4, views: 248 },
 ];
 
 const MEMBERS = [
-  { name: "Member one", color: "#3A1A16" },
-  { name: "Member two", color: "#E8B44A" },
-  { name: "Member three", color: "#D9C6A8" },
+  { name: "Member one", color: "#0A0A0A" },
+  { name: "Member two", color: "#DFF69C" },
+  { name: "Member three", color: "#E4E8D9" },
   { name: "Member four", color: "#7A6A60" },
-  { name: "Member five", color: "#E3D3BA" },
+  { name: "Member five", color: "#F4F5F0" },
 ];
 
 const css = `
@@ -35,7 +35,7 @@ const css = `
 .gp-cover span:nth-child(2){width:240px;height:240px;opacity:.35}
 .gp-cover span:nth-child(3){width:120px;height:120px;opacity:.7}
 .gp-info{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:28px 0 24px}
-.gp-info h1{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.15}
+.gp-info h1{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:44px;line-height:1.15}
 .gp-info p{font-size:14px;font-weight:600;color:var(--muted);margin-top:6px}
 .gp-actions{display:flex;gap:10px}
 .gp-tabs{display:flex;gap:36px;border-bottom:1px solid var(--line);overflow-x:auto}
@@ -49,7 +49,7 @@ const css = `
 .gp-layout{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
 .gp-col{display:flex;flex-direction:column;gap:20px}
 .gp-about{background:var(--sand);border-radius:22px;padding:20px 24px}
-.gp-about h2{font-family:var(--serif);font-weight:600;font-size:16px;margin-bottom:6px}
+.gp-about h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:16px;margin-bottom:6px}
 .gp-about p{font-size:14px;line-height:1.6;color:var(--maroon)}
 .avatar{border-radius:50%;flex-shrink:0;display:inline-block}
 
@@ -57,7 +57,7 @@ const css = `
 .gp-post__author{display:flex;align-items:center;gap:12px}
 .gp-post__author strong{display:block;font-size:14px}
 .gp-post__author span{font-size:12px;color:var(--muted)}
-.gp-post h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.4}
+.gp-post h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:20px;line-height:1.4}
 .gp-post p{font-size:14px;line-height:1.6;color:var(--muted)}
 .gp-post__stats{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--muted)}
 .gp-post__hr{height:1px;background:var(--line)}
@@ -68,7 +68,7 @@ const css = `
 .gp-empty{padding:48px 24px;border-radius:22px;background:var(--white);border:1px dashed var(--line);text-align:center;color:var(--muted);font-size:15px}
 
 .gp-members{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;position:sticky;top:110px}
-.gp-members h2{font-family:var(--serif);font-weight:600;font-size:18px}
+.gp-members h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:18px}
 .gp-member{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .gp-member div{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
 .gp-follow{padding:7px 14px;border-radius:999px;border:1px solid var(--ink);font-size:12px;font-weight:600;background:transparent;cursor:pointer;transition:background .2s ease,color .2s ease}
@@ -94,11 +94,11 @@ const css = `
 }
 `;
 
-function PostCard({ post }) {
+function PostCard({ post, avatar = "" }) {
   return (
     <article className="gp-post">
       <div className="gp-post__author">
-        <span className="avatar" style={{ width: 40, height: 40, background: post.color }} aria-hidden="true" />
+        <span className="avatar" style={{ width: 40, height: 40, background: post.color, ...(avatar && post.author === "Mayank Agarwal" ? { backgroundImage: `url("${avatar}")`, backgroundSize: "cover", backgroundPosition: "center" } : {}) }} aria-hidden="true" />
         <div>
           <strong>{post.author}</strong>
           <span>{post.date}</span>
@@ -113,18 +113,18 @@ function PostCard({ post }) {
       </div>
       <div className="gp-post__hr" />
       <Link href="/login" className="gp-post__comment">
-        <span className="avatar" style={{ width: 26, height: 26, background: "#D9C6A8" }} aria-hidden="true" />
+        <span className="avatar" style={{ width: 26, height: 26, background: "#E4E8D9" }} aria-hidden="true" />
         Write a comment…
       </Link>
     </article>
   );
 }
 
-function TabContent({ tab }) {
+function TabContent({ tab, avatar = "" }) {
   if (tab === "Media") {
     return (
       <div className="gp-media">
-        {["#EADFCC", "#E3D3BA", "#D9C6A8", "#3A1A16", "#E8B44A", "#EADFCC"].map((c, i) => (
+        {["#EDF0E5", "#F4F5F0", "#E4E8D9", "#0A0A0A", "#DFF69C", "#EDF0E5"].map((c, i) => (
           <div key={i} style={{ background: c }} />
         ))}
       </div>
@@ -162,7 +162,7 @@ function TabContent({ tab }) {
         <p>{DESCRIPTION}</p>
       </div>
       {POSTS.map((p, i) => (
-        <PostCard post={p} key={i} />
+        <PostCard post={p} key={i} avatar={avatar} />
       ))}
     </>
   );
@@ -224,7 +224,7 @@ export default async function GroupPage({ searchParams }) {
       <section className="gp-body">
         <div className="container gp-layout">
           <div className="gp-col">
-            <TabContent tab={tab} />
+            <TabContent tab={tab} avatar={images.authorAvatar} />
           </div>
 
           <aside className="gp-members">

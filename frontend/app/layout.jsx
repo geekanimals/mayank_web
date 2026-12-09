@@ -1,6 +1,6 @@
 import { Inter } from "next/font/google";
 
-/* Playfair Display (headings) is loaded from Google Fonts in <head> below */
+/* Website headings: Space Grotesk. Playfair Display stays loaded for the admin panel. Both from Google Fonts in <head>. */
 
 const sans = Inter({
   subsets: ["latin"],
@@ -20,7 +20,7 @@ export const metadata = {
 /* ---------- Global design system (shared by every page) ---------- */
 const globalCss = `
 :root{
-  --ink:#1F1311; --maroon:#3A1A16; --maroon-2:#5A2A22; --cream:#F6EFE4; --paper:var(--cream) url("/paper-texture.jpg") center/cover fixed; --sand:#EADFCC; --sand-2:#E3D3BA; --sand-3:#D9C6A8;
+  --ink:#1F1311; --maroon:#3A1A16; --maroon-2:#5A2A22; --cream:#F6EFE4; --paper:#FFFFFF; --sand:#EADFCC; --sand-2:#E3D3BA; --sand-3:#D9C6A8;
   --gold:#E8B44A; --gold-ink:#94690F; --gold-deep:#8A5A00; --muted:#7A6A60; --line:#D9CBB5; --white:#FFFFFF; --dline:#4A302A; --dmuted:#6A4A40;
   --serif: var(--font-serif, "Playfair Display"), Georgia, serif;
   --sans: var(--font-sans, "Inter"), system-ui, -apple-system, sans-serif;
@@ -38,9 +38,55 @@ button,input,select,textarea{font:inherit;color:inherit}
 .section{padding:120px 0}
 .section--white{background:var(--paper)}
 .section--cream{background:var(--paper)}
-/* Website text uses the same deep maroon-brown as the live site (admin keeps its own colours) */
-.site-root{--text:#321010;--muted:#321010;--line:rgba(50,16,16,.24);color:var(--text)}
 .section--dark{background:var(--ink);color:var(--cream)}
+
+/* ---------- Website theme (Geek style): white, black and lime #DFF69C ----------
+   Only inside .site-root, so the admin panel keeps its own colours.
+   Lime is a fill colour (buttons, pills, highlights) and a text colour only on black. */
+.site-root{
+  --ink:#0A0A0A; --maroon:#0A0A0A; --maroon-2:#262626; --text:#0A0A0A;
+  --cream:#F4F5F0; --paper:#FFFFFF; --sand:#EDF0E5; --sand-2:#E4E8D9; --sand-3:#D9DEC9;
+  --lime:#DFF69C; --lime-2:#CFEA7E; --gold:#DFF69C; --gold-ink:#0A0A0A; --gold-deep:#3B5600;
+  --muted:#5A5A5A; --line:#E4E4E0; --white:#FFFFFF; --dline:#2A2A2A; --dmuted:#9A9A9A;
+  --serif:"Space Grotesk", system-ui, -apple-system, sans-serif;
+  background:#FFFFFF;color:var(--text);min-height:100vh
+}
+.site-root .section--dark{background:#0A0A0A;color:#FFFFFF}
+.site-root .section--dark .lead{color:#C9C9C9;opacity:1}
+.site-root .h1{font-weight:700;text-transform:uppercase;letter-spacing:-.045em;line-height:.98}
+.site-root .h2{font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.site-root .h3{font-weight:700;letter-spacing:-.02em}
+/* Highlighted words: a lime marker behind black text (white text on dark sections) */
+.site-root .hl,.site-root .italic-gold{font-style:normal;color:inherit;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.site-root .section--dark .hl,.site-root .section--dark .italic-gold{background:none;color:var(--lime)}
+.site-root .eyebrow{font-weight:700;letter-spacing:2px;color:var(--gold-deep)}
+.site-root .section--dark .eyebrow{color:var(--lime)}
+.site-root .eyebrow-pill{background:var(--lime);color:#0A0A0A;letter-spacing:1.4px}
+.site-root .eyebrow-pill::before{background:#0A0A0A}
+.site-root .btn{font-weight:700;letter-spacing:.2px}
+.site-root .btn--dark{background:#0A0A0A;color:#FFFFFF}
+.site-root .btn--dark:hover{background:#262626}
+.site-root .btn--outline{border-color:#0A0A0A;color:#0A0A0A}
+.site-root .btn--outline:hover{background:#0A0A0A;color:#FFFFFF}
+.site-root .btn--gold{background:var(--lime);color:#0A0A0A}
+.site-root .btn--gold:hover{background:var(--lime-2)}
+.site-root .btn--outline-light{border-color:#3A3A3A;color:#FFFFFF}
+.site-root .btn--outline-light:hover{border-color:var(--lime);color:var(--lime)}
+.site-root .pill{background:#FFFFFF;color:#0A0A0A;border:1px solid var(--line)}
+/* Geek-style section band: big label on the left, content on the right */
+.band{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:48px;align-items:start}
+.band__label{position:sticky;top:110px;display:flex;flex-direction:column;gap:12px}
+.band__label h2{font-family:var(--serif);font-weight:700;font-size:clamp(38px,4.2vw,60px);line-height:1;letter-spacing:-.04em}
+.band__label h2 b{font-weight:700;background:linear-gradient(transparent 60%,var(--lime) 60%,var(--lime) 92%,transparent 92%)}
+.band__label p{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.band__more{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;border-bottom:2px solid #0A0A0A;padding-bottom:6px;width:fit-content}
+.band__more span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lime);transition:transform .2s ease}
+.band__more:hover span{transform:translateX(4px)}
+.divider{border-top:1px solid var(--line)}
+@media (max-width: 900px){
+  .band{grid-template-columns:1fr;gap:24px}
+  .band__label{position:static}
+}
 
 .eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
 .section--dark .eyebrow{color:var(--gold)}
@@ -100,7 +146,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         />
       </head>
       <body>

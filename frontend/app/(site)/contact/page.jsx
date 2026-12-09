@@ -16,8 +16,9 @@ const css = `
 .contact{background:var(--paper);padding:100px 0 120px}
 .contact__grid{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:64px;align-items:start}
 .contact__left{display:flex;flex-direction:column;gap:24px}
-.contact__title{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1.1}
-.contact__title em{display:block;font-style:italic;color:var(--gold-ink)}
+.contact__title{font-family:var(--serif);font-weight:700;letter-spacing:-.05em;text-transform:uppercase;font-size:clamp(40px,5vw,68px);line-height:.98}
+.contact__title em{display:inline;font-style:normal;color:#0A0A0A;width:fit-content;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.contact__title em::before{content:"";display:block}
 .contact__details{display:flex;flex-direction:column;gap:14px;margin-top:16px}
 .contact__detail{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:16px;background:var(--white);border:1px solid var(--line);transition:border-color .2s ease}
 a.contact__detail:hover{border-color:var(--ink)}
@@ -25,14 +26,14 @@ a.contact__detail:hover{border-color:var(--ink)}
 .contact__detail span{font-size:17px;font-weight:600;word-break:break-word}
 
 .form-card{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:18px}
-.form-card h2{font-family:var(--serif);font-weight:600;font-size:28px}
+.form-card h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:28px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field label{font-size:13px;font-weight:600}
 .field input,.field select,.field textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);font-size:15px;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
 .field textarea{min-height:140px;resize:vertical}
 .field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(232,180,74,.25)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(223,246,156,.25)}
 .field.has-error input,.field.has-error textarea{border-color:#B3261E}
 .field__error{font-size:12px;color:#B3261E}
 .phone{display:flex;gap:8px}
@@ -45,7 +46,7 @@ a.contact__detail:hover{border-color:var(--ink)}
 .ways__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .way{background:var(--cream);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px}
 .way b{font-size:14px;color:var(--gold-deep)}
-.way h3{font-family:var(--serif);font-weight:600;font-size:24px}
+.way h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:24px}
 .way p{font-size:14px;line-height:1.6;color:var(--muted)}
 
 @media (max-width: 1100px){

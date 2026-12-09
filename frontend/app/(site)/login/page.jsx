@@ -8,38 +8,38 @@ import { fetchMe, socialLoginHref, loginWithPassword, loginErrorMessage } from "
 const css = `
 .login{background:var(--paper);padding:90px 0 110px}
 .login__card{display:grid;grid-template-columns:480px 1fr;background:var(--white);border:1px solid var(--line);border-radius:32px;overflow:hidden}
-.login__brand{position:relative;overflow:hidden;background:#321010;color:#FFFFFF;padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
-.login__brand i{position:absolute;border-radius:50%;border:1.5px solid #FFCA4D;right:-90px;top:-90px;pointer-events:none}
+.login__brand{position:relative;overflow:hidden;background:#0A0A0A;color:#FFFFFF;padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.login__brand i{position:absolute;border-radius:50%;border:1.5px solid #DFF69C;right:-90px;top:-90px;pointer-events:none}
 .login__brand i:nth-of-type(1){width:320px;height:320px;opacity:.15}
 .login__brand i:nth-of-type(2){width:220px;height:220px;opacity:.28;right:-40px;top:-40px}
-.login__brand h2{position:relative;font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.18;margin-top:14px}
-.login__brand h2 em{display:block;font-style:italic;color:#FFCA4D}
+.login__brand h2{position:relative;font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:40px;line-height:1.18;margin-top:14px}
+.login__brand h2 em{display:block;font-style:normal;color:#DFF69C}
 .login__steps{position:relative;display:flex;flex-direction:column;gap:18px;list-style:none;counter-reset:step}
 .login__steps li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
-.login__steps li::before{counter-increment:step;content:counter(step);width:36px;height:36px;border-radius:50%;background:#FFCA4D;color:#321010;font-weight:700;display:grid;place-items:center;font-size:15px}
+.login__steps li::before{counter-increment:step;content:counter(step);width:36px;height:36px;border-radius:50%;background:#DFF69C;color:#0A0A0A;font-weight:700;display:grid;place-items:center;font-size:15px}
 .login__steps b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}
 .login__steps span{font-size:14px;line-height:1.5;opacity:.75}
 
 .login__main{padding:52px 56px;display:flex;flex-direction:column;gap:22px}
-.login__main h1{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.15}
+.login__main h1{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:38px;line-height:1.15}
 .login__block{display:flex;flex-direction:column;gap:12px}
 .login__label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .login__label small{display:block;margin-top:4px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8}
 .login__google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px 20px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:16px;font-weight:600;color:#1F1F1F;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-.login__google:hover{border-color:#321010;box-shadow:0 10px 24px rgba(50,16,16,.08);transform:translateY(-1px)}
+.login__google:hover{border-color:#0A0A0A;box-shadow:0 10px 24px rgba(10,10,10,.08);transform:translateY(-1px)}
 .login__google[aria-busy="true"]{opacity:.7;pointer-events:none}
 .login__google svg{width:20px;height:20px;flex-shrink:0}
 .login__socials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.login__divider{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#321010}
+.login__divider{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0A0A0A}
 .login__divider::before,.login__divider::after{content:"";flex:1;height:1px;background:var(--line)}
 
 .lfield{display:flex;flex-direction:column;gap:8px}
 .lfield label{font-size:13px;font-weight:600}
 .lfield__wrap{position:relative}
 .lfield input{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream);font-size:15px;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
-.lfield input:focus{border-color:#321010;box-shadow:0 0 0 3px rgba(255,202,77,.35)}
+.lfield input:focus{border-color:#0A0A0A;box-shadow:0 0 0 3px rgba(223,246,156,.35)}
 .lfield__wrap input{padding-right:70px}
-.lfield__eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:13px;font-weight:600;color:#321010;cursor:pointer;padding:6px 8px}
+.lfield__eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:13px;font-weight:600;color:#0A0A0A;cursor:pointer;padding:6px 8px}
 .login__submit{width:100%;margin-top:4px}
 .login__submit[disabled]{opacity:.7;cursor:wait}
 .login__help{font-size:13px;line-height:1.6;padding:14px 16px;border-radius:14px;background:var(--cream)}
@@ -145,7 +145,7 @@ export default function LoginPage() {
               <i />
               <i />
               <div style={{ position: "relative" }}>
-                <span className="eyebrow" style={{ color: "#FFCA4D" }}>
+                <span className="eyebrow" style={{ color: "#DFF69C" }}>
                   Members
                 </span>
                 <h2>

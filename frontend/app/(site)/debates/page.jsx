@@ -13,13 +13,14 @@ const css = `
 .db-hero{position:relative;overflow:hidden;background:var(--paper);padding:100px 0 70px}
 .db-hero__inner{position:relative;display:flex;flex-direction:column;gap:22px;max-width:820px}
 .db-hero__rings{position:absolute;right:-40px;top:-40px;width:480px;height:480px;pointer-events:none}
-.db-hero__rings span{position:absolute;border-radius:50%;border:2px solid var(--gold);left:50%;top:50%;transform:translate(-50%,-50%)}
+.db-hero__rings span{position:absolute;border-radius:50%;border:1.5px solid rgba(10,10,10,.55);left:50%;top:50%;transform:translate(-50%,-50%)}
 .db-hero__rings span:nth-child(1){width:480px;height:480px;opacity:.38}
 .db-hero__rings span:nth-child(2){width:340px;height:340px;opacity:.55}
 .db-hero__rings span:nth-child(3){width:200px;height:200px;opacity:.8}
 @media (max-width: 1100px){.db-hero__rings{right:-200px}}
-.db-hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,76px);line-height:1.05}
-.db-hero h1 em{display:block;font-style:italic;color:var(--gold-ink)}
+.db-hero h1{font-family:var(--serif);font-weight:700;letter-spacing:-.05em;text-transform:uppercase;font-size:clamp(40px,5.4vw,80px);line-height:.98}
+.db-hero h1 em{display:inline;font-style:normal;color:#0A0A0A;width:fit-content;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.db-hero h1 em::before{content:"";display:block}
 .db-hero p{font-size:18px;line-height:1.65;max-width:620px}
 .db-how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
 .db-how li{list-style:none;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
@@ -28,8 +29,8 @@ const css = `
 
 .db-list{background:var(--paper);padding:20px 0 120px}
 .db-group{margin-bottom:56px}
-.db-group h2{font-family:var(--serif);font-weight:600;font-size:32px;margin-bottom:22px;display:flex;align-items:center;gap:12px}
-.db-group h2 small{font-family:var(--sans);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#321010;color:#FFCA4D}
+.db-group h2{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:32px;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.db-group h2 small{font-family:var(--sans);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#0A0A0A;color:#DFF69C}
 .db-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .db-empty{background:var(--white);border:1px dashed var(--line);border-radius:24px;padding:48px 24px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .db-empty h3{font-family:var(--serif);font-size:26px;font-weight:600}
@@ -103,7 +104,7 @@ export default async function DebatesPage() {
               <h3>No debates yet</h3>
               <p>The next debate will appear here as soon as it’s announced on LinkedIn.</p>
               <Link href="/blog" className="btn btn--outline">
-                Read the blog meanwhile
+                Read field notes meanwhile
               </Link>
             </div>
           ) : (

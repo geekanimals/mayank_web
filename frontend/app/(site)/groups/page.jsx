@@ -13,7 +13,7 @@ const POSTS = [
     date: "Pinned",
     order: 3,
     pinned: true,
-    color: "#3A1A16",
+    color: "#0A0A0A",
     title: "Welcome to the mayankagarwal.org Group 👋",
     body: "Connect with other members, get updates and share videos. Introduce yourself — what system are you building?",
     reactions: 12,
@@ -24,7 +24,7 @@ const POSTS = [
     author: "Aanchal – Geek",
     date: "Feb 18",
     order: 1,
-    color: "#E8B44A",
+    color: "#DFF69C",
     title: null,
     body: "Everything at one place… happy to join :-)",
     reactions: 3,
@@ -35,7 +35,7 @@ const POSTS = [
     author: "Member name",
     date: "Feb 24",
     order: 2,
-    color: "#D9C6A8",
+    color: "#E4E8D9",
     title: "Silent question: what is one small system that changed your week?",
     body: "Sharing mine — a 10-minute evening reset with the family. Curious to hear yours.",
     reactions: 5,
@@ -48,7 +48,7 @@ const css = `
 .g-hero{position:relative;overflow:hidden;background:var(--paper);padding:110px 0 48px}
 .g-hero__inner{position:relative;display:flex;flex-direction:column;gap:24px;max-width:820px}
 .g-hero__rings{position:absolute;right:-40px;top:-80px;width:520px;height:520px}
-.g-hero__rings span{position:absolute;border-radius:50%;border:2px solid var(--gold);left:50%;top:50%;transform:translate(-50%,-50%)}
+.g-hero__rings span{position:absolute;border-radius:50%;border:1.5px solid rgba(10,10,10,.55);left:50%;top:50%;transform:translate(-50%,-50%)}
 .g-hero__rings span:nth-child(1){width:520px;height:520px;opacity:.38}
 .g-hero__rings span:nth-child(2){width:390px;height:390px;opacity:.55}
 .g-hero__rings span:nth-child(3){width:260px;height:260px;opacity:.75}
@@ -75,7 +75,7 @@ const css = `
 .g-post__author{display:flex;align-items:center;gap:12px}
 .g-post__author strong{display:block;font-size:14px}
 .g-post__author span{font-size:12px;color:var(--muted)}
-.g-post h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.4}
+.g-post h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:20px;line-height:1.4}
 .g-post p{font-size:14px;line-height:1.6;color:var(--muted)}
 .g-post__stats{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--muted)}
 .g-post__hr{height:1px;background:var(--line)}
@@ -85,11 +85,11 @@ const css = `
 .g-suggest{background:var(--ink);color:var(--cream);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .g-suggest .eyebrow{color:var(--gold)}
 .g-suggest__cover{height:120px;border-radius:16px;background:var(--maroon) center/cover no-repeat}
-.g-suggest h3{font-family:var(--serif);font-weight:600;font-size:22px}
+.g-suggest h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:22px}
 .g-suggest h3 a:hover{color:var(--gold)}
 .g-suggest small{font-size:13px;color:var(--sand);opacity:.75}
 .g-rules{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.g-rules h3{font-family:var(--serif);font-weight:600;font-size:18px}
+.g-rules h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-size:18px}
 .g-rules li{list-style:none;font-size:14px;color:var(--muted)}
 
 @media (max-width: 1100px){
@@ -106,11 +106,11 @@ const css = `
 }
 `;
 
-function PostCard({ post, showGroup = true }) {
+function PostCard({ post, showGroup = true, avatar = "" }) {
   return (
     <article className="g-post">
       <div className="g-post__author">
-        <span className="avatar" style={{ width: 40, height: 40, background: post.color }} aria-hidden="true" />
+        <span className="avatar" style={{ width: 40, height: 40, background: post.color, ...(avatar && post.author === "Mayank Agarwal" ? { backgroundImage: `url("${avatar}")`, backgroundSize: "cover", backgroundPosition: "center" } : {}) }} aria-hidden="true" />
         <div>
           <strong>{post.author}</strong>
           <span>
@@ -128,7 +128,7 @@ function PostCard({ post, showGroup = true }) {
       </div>
       <div className="g-post__hr" />
       <Link href="/login" className="g-post__comment">
-        <span className="avatar" style={{ width: 26, height: 26, background: "#D9C6A8" }} aria-hidden="true" />
+        <span className="avatar" style={{ width: 26, height: 26, background: "#E4E8D9" }} aria-hidden="true" />
         Write a comment…
       </Link>
     </article>
@@ -189,13 +189,13 @@ export default async function GroupsPage({ searchParams }) {
             ) : null}
 
             <div className="g-composer">
-              <span className="avatar" style={{ width: 36, height: 36, background: "#D9C6A8" }} aria-hidden="true" />
+              <span className="avatar" style={{ width: 36, height: 36, background: "#E4E8D9" }} aria-hidden="true" />
               <p>Ask a silent question…</p>
               <Link href="/login" className="btn btn--dark btn--sm">Post</Link>
             </div>
 
             {list.length ? (
-              list.map((p, i) => <PostCard post={p} key={i} />)
+              list.map((p, i) => <PostCard post={p} key={i} avatar={images.authorAvatar} />)
             ) : (
               <p className="g-empty">No posts match your search.</p>
             )}
